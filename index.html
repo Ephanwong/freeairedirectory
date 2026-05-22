@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Hub - Free AI Tools Directory for College Students</title>
+<style>
+:root {
+  --bg: #f8f9fc;
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --text-secondary: #5a5a7a;
+  --accent: #6366f1;
+  --accent-light: #eef2ff;
+  --border: #e8eaf0;
+  --tag-free: #10b981;
+  --tag-quota: #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.navbar .logo {
+  font-size: 22px; font-weight: 800; color: var(--accent);
+  letter-spacing: -0.5px; cursor: pointer;
+}
+.nav-links { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a {
+  text-decoration: none; color: var(--text-secondary);
+  font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 20px;
+  transition: all 0.2s;
+}
+.nav-links a:hover { background: var(--accent-light); color: var(--accent); }
+
+/* Hero */
+.hero {
+  text-align: center; padding: 60px 24px 48px;
+  max-width: 720px; margin: 0 auto;
+}
+.hero h1 {
+  font-size: 40px; font-weight: 800; letter-spacing: -1px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  margin-top: 12px; font-size: 16px; color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Search */
+.search-wrap {
+  max-width: 560px; margin: 0 auto 48px; padding: 0 24px;
+}
+.search-input {
+  width: 100%; padding: 14px 20px; font-size: 15px;
+  border: 2px solid var(--border); border-radius: 28px; outline: none;
+  background: var(--card-bg); color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+.search-input::placeholder { color: #b0b0c0; }
+
+/* Category */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.category { margin-bottom: 48px; }
+.category-title {
+  font-size: 22px; font-weight: 700; margin-bottom: 16px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--accent-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.category-title .count { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.tool-card {
+  background: var(--card-bg); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.tool-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.tool-card .name {
+  font-size: 17px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.tool-card .desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+.tool-card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px;
+  letter-spacing: 0.2px;
+}
+.tag-free { background: #ecfdf5; color: var(--tag-free); }
+.tag-quota { background: #fffbeb; color: var(--tag-quota); }
+.tool-card .actions { margin-top: auto; }
+.btn-visit {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; font-size: 13px; font-weight: 600;
+  color: var(--accent); padding: 8px 16px;
+  border-radius: 20px; background: var(--accent-light);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-visit:hover { background: var(--accent); color: #fff; }
+.btn-visit svg { width: 14px; height: 14px; }
+
+/* No results */
+.no-results {
+  text-align: center; padding: 48px 24px; color: var(--text-secondary);
+  font-size: 15px; display: none;
+}
+
+/* Footer */
+.footer {
+  text-align: center; padding: 32px 24px;
+  font-size: 12px; color: #b0b0c0; border-top: 1px solid var(--border);
+}
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 14px; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .navbar { padding: 0 16px; }
+  .nav-links a { font-size: 12px; padding: 4px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <span class="logo" onclick="location.reload()">Free AI Hub</span>
+  <ul class="nav-links" id="nav-links"></ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>The Free AI Toolkit for College Students</h1>
+  <p>Your one-stop directory of genuinely free AI tools, curated for 2025.<br>Organized by category — click and go. Boost your study, research, and creativity.</p>
+</section>
+
+<!-- Search -->
+<div class="search-wrap">
+  <input type="text" class="search-input" id="search" placeholder="Search tools by name or category...">
+</div>
+
+<!-- Tools -->
+<div class="container" id="tools-container"></div>
+
+<div class="no-results" id="no-results">No matching tools found. Try a different keyword?</div>
+
+<!-- Footer -->
+<footer class="footer">
+  Free AI Hub &copy; 2025 &mdash; All links point to official websites. This site is a navigation directory only.
+</footer>
+
+<script>
+const tools = [
+  // Chat Assistants
+  { cat: "Chat Assistants", name: "ChatGPT", desc: "OpenAI's flagship conversational AI. The free tier now includes web search, data analysis, and image generation powered by GPT-4o.", tags: ["Free Tier Available"], url: "https://chatgpt.com" },
+  { cat: "Chat Assistants", name: "Claude", desc: "Anthropic's safety-focused AI assistant known for long-context understanding and deep reasoning. Free tier provides access to Claude 3.5 Sonnet.", tags: ["Free Tier Available"], url: "https://claude.ai" },
+  { cat: "Chat Assistants", name: "Google Gemini", desc: "Google's multimodal large model, deeply integrated with the Google ecosystem. Free tier supports text, image, and code inputs.", tags: ["Completely Free"], url: "https://gemini.google.com" },
+  { cat: "Chat Assistants", name: "Microsoft Copilot", desc: "Microsoft's GPT-4 powered AI assistant. Free tier includes chat and image generation, deeply integrated with the Edge browser.", tags: ["Completely Free"], url: "https://copilot.microsoft.com" },
+  { cat: "Chat Assistants", name: "DeepSeek", desc: "High-performance open-source large model from China. Free tier supports up to 1M-token context window with excellent coding and reasoning capabilities.", tags: ["Completely Free"], url: "https://chat.deepseek.com" },
+  { cat: "Chat Assistants", name: "Poe", desc: "Quora's AI aggregation platform — access multiple leading models with a single account. Daily free quota provided.", tags: ["Free Tier Available"], url: "https://poe.com" },
+
+  // Academic Research
+  { cat: "Academic Research", name: "Perplexity", desc: "AI-powered academic search engine with real-time retrieval and source citation. Free tier includes multiple Pro searches per day.", tags: ["Free Tier Available"], url: "https://perplexity.ai" },
+  { cat: "Academic Research", name: "Elicit", desc: "AI assistant designed specifically for literature reviews. Automatically extracts key findings, methodologies, and results from papers.", tags: ["Free Tier Available"], url: "https://elicit.com" },
+  { cat: "Academic Research", name: "Consensus", desc: "AI-powered research consensus engine that answers questions directly with citations from real papers — like an academic ChatGPT.", tags: ["Free Tier Available"], url: "https://consensus.app" },
+  { cat: "Academic Research", name: "Semantic Scholar", desc: "Free academic search engine by Allen AI, covering 200M+ papers with citation analysis and research trend insights.", tags: ["Completely Free"], url: "https://semanticscholar.org" },
+
+  // Code Assistants
+  { cat: "Code Assistants", name: "GitHub Copilot Free", desc: "GitHub's official AI coding assistant. Free tier includes 2,000 code completions and 50 chat requests per month, supporting VS Code and major editors.", tags: ["Free Tier Available"], url: "https://github.com/features/copilot" },
+  { cat: "Code Assistants", name: "Codeium", desc: "Free AI code completion tool supporting 70+ languages and 40+ IDEs. Unlimited free usage for individual developers.", tags: ["Completely Free"], url: "https://codeium.com" },
+  { cat: "Code Assistants", name: "Tabnine", desc: "Veteran AI code completion assistant. Free tier supports basic completions with a local model for code privacy protection.", tags: ["Free Tier Available"], url: "https://tabnine.com" },
+  { cat: "Code Assistants", name: "Phind", desc: "Developer-oriented AI search engine combining code generation with instant search. Free tier delivers GPT-4o-level answers.", tags: ["Free Tier Available"], url: "https://phind.com" },
+
+  // Image Generation
+  { cat: "Image Generation", name: "Leonardo AI", desc: "Professional AI image generation platform with daily free tokens. Supports multiple models and fine-grained parameter control.", tags: ["Free Tier Available"], url: "https://leonardo.ai" },
+  { cat: "Image Generation", name: "Adobe Firefly", desc: "Adobe's generative AI with monthly free credits. Supports text-to-image, generative fill, and more creative workflows.", tags: ["Free Tier Available"], url: "https://firefly.adobe.com" },
+  { cat: "Image Generation", name: "Bing Image Creator", desc: "Microsoft's free image generator powered by DALL-E 3. Use Bing Rewards points to create high-quality images.", tags: ["Completely Free"], url: "https://bing.com/create" },
+  { cat: "Image Generation", name: "Playground", desc: "Online AI image design and generation platform with a daily free quota. User-friendly interface for quick image creation.", tags: ["Free Tier Available"], url: "https://playground.com" },
+
+  // Writing Assistants
+  { cat: "Writing Assistants", name: "Grammarly", desc: "World-renowned English writing assistant. Free tier offers spelling, grammar, and tone checks with browser extensions and desktop apps.", tags: ["Free Tier Available"], url: "https://grammarly.com" },
+  { cat: "Writing Assistants", name: "QuillBot", desc: "AI-powered English paraphrasing and polishing tool. Free tier supports standard paraphrasing modes and grammar checking.", tags: ["Free Tier Available"], url: "https://quillbot.com" },
+  { cat: "Writing Assistants", name: "Jenni AI", desc: "Academic writing assistant supporting paper outlines, citation management, and AI autocomplete. Free tier includes a daily word quota.", tags: ["Free Tier Available"], url: "https://jenni.ai" },
+
+  // Learning Tools
+  { cat: "Learning Tools", name: "Khanmigo", desc: "Khan Academy's AI tutor covering math, science, humanities, and more. Uses guided Socratic teaching rather than simply giving answers.", tags: ["Free Tier Available"], url: "https://khanacademy.org/khan-labs" },
+  { cat: "Learning Tools", name: "Quizlet AI", desc: "AI-enhanced version of the popular flashcard platform. AI generates flashcards and practice tests; free tier supports core features.", tags: ["Free Tier Available"], url: "https://quizlet.com" },
+  { cat: "Learning Tools", name: "NotebookLM", desc: "Google's AI-powered note-taking assistant. Upload documents to generate summaries, Q&A, and study guides — completely free.", tags: ["Completely Free"], url: "https://notebooklm.google.com" }
+];
+
+const categories = [...new Set(tools.map(t => t.cat))];
+
+// Render nav
+const navLinks = document.getElementById('nav-links');
+categories.forEach(cat => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = '#' + cat;
+  a.textContent = cat;
+  li.appendChild(a);
+  navLinks.appendChild(li);
+});
+
+// Render tools
+const container = document.getElementById('tools-container');
+const noResults = document.getElementById('no-results');
+
+function renderTools(filter) {
+  container.innerHTML = '';
+  let hasResults = false;
+
+  categories.forEach(cat => {
+    const filtered = tools.filter(t =>
+      t.cat === cat &&
+      (!filter || t.name.toLowerCase().includes(filter) || t.cat.toLowerCase().includes(filter) || t.desc.toLowerCase().includes(filter))
+    );
+    if (filtered.length === 0) return;
+    hasResults = true;
+
+    const section = document.createElement('section');
+    section.className = 'category';
+    section.id = cat;
+
+    const title = document.createElement('h2');
+    title.className = 'category-title';
+    title.innerHTML = `${cat} <span class="count">${filtered.length} tools</span>`;
+    section.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'tools-grid';
+
+    filtered.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'tool-card';
+      card.innerHTML = `
+        <div class="name">${t.name}</div>
+        <div class="desc">${t.desc}</div>
+        <div class="tags">${t.tags.map(tag => {
+          const cls = tag === 'Completely Free' ? 'tag-free' : 'tag-quota';
+          return `<span class="tag ${cls}">${tag}</span>`;
+        }).join('')}</div>
+        <div class="actions">
+          <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="btn-visit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Visit
+          </a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+
+  noResults.style.display = hasResults ? 'none' : 'block';
+}
+
+// Search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+  const val = searchInput.value.toLowerCase().trim();
+  renderTools(val);
+});
+
+// Initial render
+renderTools();
+</script>
+
+</body>
+</html>
